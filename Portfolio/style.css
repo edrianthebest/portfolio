@@ -1,0 +1,368 @@
+html{
+    scroll-behavior: smooth;
+}
+
+html, body {
+    height: 100%;
+    background: linear-gradient(to right, #cccccc, #666666);
+}
+
+section{
+     min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 2rem;
+    box-sizing: border-box;
+}
+.navbar {
+    position: sticky;
+    top: 0;
+    background: #222;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.nav-list {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    list-style: none;
+    margin: 0;
+    padding: 0.75rem 0;
+}
+
+.nav-list li {
+    margin: 0 1.5rem;
+}
+
+.nav-list a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.7rem;
+    font-weight: 200;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+}
+
+.nav-list a:hover,
+.nav-list a:focus {
+    color: #00bfff;
+    text-decoration: underline;
+}
+
+
+@keyframes panIn {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+@keyframes panInRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes panInLeftToRight {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes panInUp {
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.intro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh; /* Adjust height as needed */
+    gap: 3rem; /* Space between text and picture */
+    
+}
+
+
+.picture-holder {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    margin-top: 4rem;
+    opacity: 0;
+    transform: translateX(60px);
+    transition: opacity 0.6s, transform 0.6s;
+
+}
+
+.picture-holder.animate {
+    animation: panInRight 0.8s cubic-bezier(0.77,0,0.175,1) forwards;
+}
+
+.picture-holder img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 50%;
+    
+    box-shadow: 0 2px 8px rgb(235, 235, 235);
+}
+.text-holder {
+    
+    position: static; /* Remove relative positioning */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateX(-60px);
+    transition: opacity 0.6s, transform 0.6s;
+
+}
+
+.text-holder.animate {
+     animation: panInLeftToRight 0.8s cubic-bezier(0.77,0,0.175,1) forwards;
+}
+
+
+.text-holder h1{
+    font-family: 'Monserrat';
+    font-weight: 900;
+    opacity: 0;
+    transform: translateX(-60px);
+    transition: opacity 0.6s, transform 0.6s;
+}
+
+.text-holder h1.animate {
+    animation: panInLeftToRight 0.8s cubic-bezier(0.77,0,0.175,1) forwards;
+}
+
+.intro-text {
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: #333;
+    margin-bottom: 1rem;
+    opacity: 0;
+    transform: translateX(-60px);
+    transition: opacity 1s, transform 1s;
+   
+}
+
+.intro-text.animate {
+    animation: panInLeftToRight 0.8s cubic-bezier(0.77,0,0.175,1) forwards;
+}
+
+.intro-par{
+    font-family: 'Lora';
+    font-size: 2rem;
+    font-weight: 300;
+    color: #474343;
+    line-height: 1.6;
+}
+
+.project {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 0.6s, transform 0.6s;
+}
+
+.project.animate {
+    animation: panInUp 0.8s cubic-bezier(0.77,0,0.175,1) forwards;
+}
+
+.project-holder{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: center;
+}
+
+.project-holder h1 {
+    font-family: 'Monserrat';
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #333;
+    margin-top: 5rem;
+  
+}
+
+.project-holder p {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: #666;
+    line-height: 1.6;
+}
+
+.project-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-radius: 16px;
+    border: 2px solid #f5e9dc;
+    max-width: 340px;
+    background: #fff;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    padding: 1.5rem 1rem;
+    margin-top: 2rem;
+    transition: box-shadow 0.2s;
+}
+
+.project-container:hover {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.16);
+}
+
+.project-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px 5px 0 0;
+}
+
+.project-container span {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: #333;
+    padding: 0.5rem 1rem;
+    background: antiquewhite;
+    border-radius: 10px 10px 10px 10px;
+    margin-top: 2rem;
+    margin-left: 1rem;
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.about{
+     display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 0.6s, transform 0.6s;
+}
+
+.about.animate {
+    animation: panInUp 0.8s cubic-bezier(0.77,0,0.175,1) forwards;
+}
+
+.about-holder{
+     display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: center;
+}
+
+.about-holder h1{
+    font-family: 'Monserrat';
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #333;
+    margin-top: 1rem;
+}
+
+.about-par{
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: #383131;
+    line-height: 1.6;
+}
+
+.highlight {
+    font-weight: bold;
+    color: #222;
+    padding: 0.1em 0.3em;
+    border-radius: 4px;
+}
+
+.social{
+    display: flex;
+    flex-direction: column; /* Stack text above logos */
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 0.6s, transform 0.6s;
+}
+
+.social.animate {
+    animation: panInUp 0.8s cubic-bezier(0.77,0,0.175,1) forwards;
+}
+
+.social-text{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: center;
+}
+
+.social-text h1 {
+    font-family: 'Monserrat';
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #333;
+    margin-top: -10rem;
+}
+
+.social-holder {
+    display: flex;
+    flex-direction: row; /* Change to row for horizontal layout */
+    justify-content: center;
+    align-items: center;
+    gap: 2rem; /* Space between logos */
+    width: auto;
+    height: auto;
+}
+
+.social-holder img {
+     max-width: 80px;
+    height: auto;
+    border-radius: 50%;
+     box-shadow: 8px 8px 8px rgb(235, 235, 235);
+    
+}
+
+@font-face{
+    font-family: 'Monserrat';
+    src: url('fonts/Monserrat-Regular.ttf') format('truetype');
+    font-weight: 900;
+    font-style: bold;
+}
+
+@font-face{
+    font-family: 'Lora';
+    src: url('fonts/Lora-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
